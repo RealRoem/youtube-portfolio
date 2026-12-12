@@ -1,5 +1,7 @@
 # Real_Roem Creator Portfolio
 
+![Front page of realroem.com](docs/front-page.webp)
+
 A portfolio for [@Roem](https://www.youtube.com/@Roem), built with React, TypeScript,
 Tailwind CSS, Vite, and framer-motion.
 
