@@ -39,7 +39,7 @@ src/
 - Every number shown on the page comes from `channelStats` in `src/content/page.ts`; meta data,
   JSON-LD and `llms.txt` are generated from the same content in `src/seo.ts`.
 - Add a folder only when a group of files actually needs one (YAGNI).
-- Deployment files (Dockerfile, nginx.conf, docker-compose.yml) live in `deploy/`.
+- Hosting is Cloudflare Pages; response headers live in `public/_headers`.
 
 ---
 
@@ -209,12 +209,10 @@ Push to branch
 │  5. BUILD                   │  Vite build
 │  6. E2E TESTS               │  Playwright (on PR only)
 └─────────────────────────────┘
-    ↓ (only on merge to main)
+    ↓ (on merge to main)
 ┌─────────────────────────────┐
-│  7. BUILD DOCKER IMAGE      │  Build & tag image
-│  8. PUSH TO GHCR            │  Push to GitHub Container Registry
-│  9. DEPLOY TO SERVER        │  SSH → docker compose pull & up
-│  10. HEALTH CHECK           │  Verify deployment succeeded
+│  7. DEPLOY                  │  Cloudflare Pages builds and publishes dist/
+│  8. VERIFY                  │  Check headers, robots.txt and llms.txt live
 └─────────────────────────────┘
 ```
 
@@ -228,21 +226,12 @@ Push to branch
 
 ---
 
-## 🐳 Docker
+## ☁️ Hosting (Cloudflare Pages)
 
-```dockerfile
-# Multi-stage build — production image must be minimal
-FROM node:20-alpine AS builder
-# ... build stage
-
-FROM nginx:alpine AS production
-# ... only serve static files
-```
-
-- ✅ Multi-stage builds (builder + production)
-- ✅ Non-root user in production container
-- ✅ `.dockerignore` must exclude node_modules, .env, test files
-- ✅ Image must be under 50MB
+- ✅ Cloudflare Pages builds `npm run build` and serves `dist/` — no servers or containers
+- ✅ Security and cache headers live in `public/_headers`
+- ✅ Every PR gets a preview deployment; `main` is production
+- ✅ See [docs/deployment.md](docs/deployment.md) for settings and verification
 
 ---
 
@@ -302,7 +291,7 @@ FROM nginx:alpine AS production
 
 - ✅ No secrets or API keys in code — use `.env` + GitHub Secrets
 - ✅ Dependencies audited weekly (`npm audit`)
-- ✅ Content Security Policy headers via Nginx
+- ✅ Content Security Policy headers via `public/_headers` (Cloudflare Pages)
 - ✅ HTTPS only — HTTP redirects to HTTPS
 - ✅ Dependabot enabled on GitHub
 

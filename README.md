@@ -18,7 +18,7 @@ Tailwind CSS, Vite, and framer-motion.
 - `src/content/` — all text, numbers and links shown on the page.
 - `src/sections/` — one file per page section.
 - `src/components/` — reusable building blocks.
-- `deploy/` — Dockerfile, Nginx config and the server's docker-compose reference.
+- `public/_headers` — security and cache headers for Cloudflare Pages.
 
 ## Search and AI discoverability
 
