@@ -1,19 +1,23 @@
-import { screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { sponsorshipNavItem } from '@/data'
-import { renderWithProviders } from '@/test/utils'
+import { primaryCta } from '@/content/page'
 
 import { App } from './App'
 
 describe('App', (): void => {
   describe('when the portfolio loads', (): void => {
-    it('should render the primary sponsorship CTA', async (): Promise<void> => {
-      renderWithProviders(<App />)
+    it('should render the primary CTA', async (): Promise<void> => {
+      render(<App />)
 
-      expect(
-        await screen.findAllByRole('link', { name: sponsorshipNavItem.label })
-      ).not.toHaveLength(0)
+      expect(await screen.findAllByRole('link', { name: primaryCta.label })).not.toHaveLength(0)
+    })
+
+    it('should render every lazy-loaded section', async (): Promise<void> => {
+      render(<App />)
+
+      expect(await screen.findByRole('region', { name: /come say hi/i })).toBeInTheDocument()
+      expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
     })
   })
 })

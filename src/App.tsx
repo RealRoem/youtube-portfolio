@@ -1,38 +1,38 @@
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 
-import { ErrorBoundary, LoadingFallback } from '@/app/components'
-import { Ticker } from '@/components'
-import { TICKER_ITEMS } from '@/constants'
-import { PageLayout } from '@/layouts'
+import { Ticker } from '@/components/Ticker'
+import { TICKER_ITEMS } from '@/content/labels'
+import { ErrorBoundary } from '@/layout/ErrorBoundary'
+import { LoadingFallback } from '@/layout/LoadingFallback'
+import { Navbar } from '@/layout/Navbar'
+import Hero from '@/sections/Hero'
+import { theme } from '@/styles/theme'
 
-const HeroContainer = lazy(() => import('@/features/hero/containers/HeroContainer'))
-const AboutContainer = lazy(() => import('@/features/about/containers/AboutContainer'))
-const StatsContainer = lazy(() => import('@/features/stats/containers/StatsContainer'))
-const FeaturedVideosContainer = lazy(
-  () => import('@/features/videos/containers/FeaturedVideosContainer')
-)
-const SponsorshipContainer = lazy(
-  () => import('@/features/sponsorship/containers/SponsorshipContainer')
-)
-const ContactContainer = lazy(() => import('@/features/contact/containers/ContactContainer'))
+// Hero is above the fold and loads eagerly; everything below it is split out.
+const About = lazy(() => import('@/sections/About'))
+const Stats = lazy(() => import('@/sections/Stats'))
+const Videos = lazy(() => import('@/sections/Videos'))
+const Sponsorship = lazy(() => import('@/sections/Sponsorship'))
+const Contact = lazy(() => import('@/sections/Contact'))
 
 export const App = (): React.JSX.Element => (
   <MotionConfig reducedMotion="user">
     <ErrorBoundary>
-      <PageLayout>
+      <div className={theme.layout.page}>
+        <Navbar />
         <main>
+          <Hero />
           <Suspense fallback={<LoadingFallback />}>
-            <HeroContainer />
-            <AboutContainer />
-            <StatsContainer />
+            <About />
+            <Stats />
             <Ticker items={TICKER_ITEMS} />
-            <FeaturedVideosContainer />
-            <SponsorshipContainer />
-            <ContactContainer />
+            <Videos />
+            <Sponsorship />
+            <Contact />
           </Suspense>
         </main>
-      </PageLayout>
+      </div>
     </ErrorBoundary>
   </MotionConfig>
 )

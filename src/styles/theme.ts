@@ -77,11 +77,6 @@ export const theme = {
     cardTitle: 'mt-4 font-display text-2xl leading-snug text-paper-100',
     body: 'text-lg leading-8 text-paper-300',
     cardBody: 'leading-7 text-paper-300',
-    accentLink:
-      'font-bold text-cash-300 underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-cash-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300',
-  },
-  icon: {
-    accent: 'text-cash-300',
   },
   sticker:
     'absolute z-10 rounded-lg border-4 border-ink-950 bg-pop-300 px-3 py-1 font-display text-sm uppercase tracking-wide text-ink-950 shadow-blockSm',

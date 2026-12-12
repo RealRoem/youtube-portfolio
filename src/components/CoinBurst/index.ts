@@ -1,1 +1,0 @@
-export { CoinBurst } from './CoinBurst'
