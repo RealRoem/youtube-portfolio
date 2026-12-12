@@ -88,7 +88,7 @@ Vi bruker `--no-verify` når commit-meldingen ikke følger conventional commits.
 
 ## Docker image
 
-`Dockerfile` bygger React/Vite-appen og serverer ferdig `dist` via Nginx i containeren.
+`deploy/Dockerfile` bygger React/Vite-appen og serverer ferdig `dist` via Nginx i containeren.
 
 Viktig poeng:
 

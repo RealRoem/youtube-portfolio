@@ -58,6 +58,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: deploy/Dockerfile
           push: false
           tags: media-portfolio:test
 
@@ -85,6 +86,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: deploy/Dockerfile
           push: true
           tags: |
             ghcr.io/realroem/media-portfolio:latest
