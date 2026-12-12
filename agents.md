@@ -7,48 +7,36 @@
 
 ## 📐 Architecture
 
-### Folder Structure (Feature-based)
+### Folder Structure (flat and simple)
 
 ```
 src/
-├── assets/                  # Static assets (images, fonts, icons)
-├── components/              # Shared/reusable UI components
-│   └── Button/
-│       ├── Button.tsx
-│       ├── Button.test.tsx
-│       ├── Button.types.ts
-│       └── index.ts
-├── features/                # Feature-based modules
-│   ├── hero/
-│   ├── stats/
-│   ├── videos/
-│   ├── sponsorship/
-│   └── contact/
-├── hooks/                   # Global custom hooks
-├── constants/               # App-wide constants and config
-├── types/                   # Global TypeScript types/interfaces
-├── utils/                   # Pure utility functions
-├── styles/                  # Global styles, Tailwind base
-├── test/                    # Test setup, mocks, utilities
-│   ├── setup.ts
-│   └── utils.tsx            # Custom render wrappers
+├── assets/images/           # Static images (jpg + webp pairs)
+├── components/              # Reusable UI building blocks, one file each + its test
+│   ├── Button.tsx
+│   └── Button.test.tsx
+├── sections/                # One file per page section (Hero, About, Stats, ...)
+├── layout/                  # Page chrome: Navbar, ErrorBoundary, LoadingFallback
+├── content/                 # Everything shown on the page
+│   ├── site.ts              # Name, handle, external URLs
+│   └── page.ts              # Section content, navigation, labels
+├── hooks/                   # Custom hooks + tests
+├── styles/                  # global.css + theme.ts (design tokens & class recipes)
+├── test/setup.ts            # Vitest setup
+├── constants.ts             # Animation tuning, section ids
+├── types.ts                 # Shared TypeScript types
+├── utils.ts                 # Pure helpers (+ utils.test.ts)
 ├── App.tsx
 └── main.tsx
 ```
 
-### Feature Module Structure
+### Rules
 
-Each feature folder must follow this structure:
-
-```
-features/stats/
-├── components/              # Feature-specific components
-├── types.ts                 # Feature-specific types
-├── constants.ts             # Feature-specific constants, only when needed
-├── hooks/                   # Feature-specific hooks, only when needed
-├── utils.ts                 # Feature-specific utils, only when needed
-└── index.ts                 # Barrel export
-```
+- Sections read their content straight from `@/content/page` — no container layer, no props plumbing.
+- Import files directly (`@/components/Button`); no `index.ts` barrel files.
+- Hero loads eagerly; sections below the fold are lazy-loaded in `App.tsx`.
+- Add a folder only when a group of files actually needs one (YAGNI).
+- Deployment files (Dockerfile, nginx.conf, docker-compose.yml) live in `deploy/`.
 
 ---
 
@@ -103,7 +91,6 @@ Write the test **before** the implementation. Red → Green → Refactor.
 
 - **Vitest** — Test runner (fast, Vite-native)
 - **React Testing Library** — Component testing
-- **MSW (Mock Service Worker)** — API mocking
 - **@testing-library/user-event** — Realistic user interactions
 
 ### V-Model Testing Layers
