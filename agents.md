@@ -156,19 +156,11 @@ describe('ComponentName', () => {
 
 ## 🔄 Git Workflow
 
-### Branching Strategy (GitHub Flow)
+### Branching Strategy (trunk-based)
 
-```
-main                    # Production — always deployable
-└── feature/hero-section
-└── feature/stats-animation
-└── fix/contact-button-mobile
-└── chore/update-dependencies
-```
-
-- **main** is protected — no direct pushes
-- All changes go through Pull Requests
-- PRs require passing CI before merge
+- Commit and push small changes straight to `main` — it deploys to production via Cloudflare Pages
+- Run lint, tests and build locally before pushing (the pre-commit hook covers lint and format)
+- Use a branch + Pull Request only for big or risky changes, to get a Cloudflare preview URL first
 
 ### Conventional Commits
 
@@ -187,7 +179,6 @@ Types: `feat` | `fix` | `chore` | `test` | `docs` | `refactor` | `perf` | `style
 
 ### Commit Rules (enforced via Husky + commitlint)
 
-- ❌ No commits directly to `main`
 - ❌ No commits with failing tests
 - ❌ No commits with ESLint errors
 - ✅ Every commit must be atomic (one logical change)
