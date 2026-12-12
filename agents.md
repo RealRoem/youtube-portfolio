@@ -34,7 +34,10 @@ src/
 
 - Sections read their content straight from `@/content/page` — no container layer, no props plumbing.
 - Import files directly (`@/components/Button`); no `index.ts` barrel files.
-- Hero loads eagerly; sections below the fold are lazy-loaded in `App.tsx`.
+- All sections render eagerly: `npm run build` prerenders the full page into `index.html`
+  (`scripts/prerender.mjs`) so search engines and AI crawlers see real content without JS.
+- Every number shown on the page comes from `channelStats` in `src/content/page.ts`; meta data,
+  JSON-LD and `llms.txt` are generated from the same content in `src/seo.ts`.
 - Add a folder only when a group of files actually needs one (YAGNI).
 - Deployment files (Dockerfile, nginx.conf, docker-compose.yml) live in `deploy/`.
 
@@ -287,7 +290,7 @@ FROM nginx:alpine AS production
 
 ## ⚡ Performance
 
-- ✅ Lazy load all feature sections below the fold (`React.lazy + Suspense`)
+- ✅ Prerender the page at build time; only lazy-load sections if they become heavy
 - ✅ Images must use modern formats (WebP) with fallback
 - ✅ No layout shift (CLS) — always define image dimensions
 - ✅ Lighthouse score target: **90+** on all metrics

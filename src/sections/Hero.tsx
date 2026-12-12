@@ -10,9 +10,13 @@ import { Reveal } from '@/components/Reveal'
 import { Section } from '@/components/Section'
 import { SECTION_IDS } from '@/constants'
 import { COIN_BURST_LABEL, HERO_STICKER_LABEL } from '@/content/labels'
-import { heroMetrics, primaryCta } from '@/content/page'
+import { channelStats, heroMetrics, primaryCta, SUBSCRIBER_GOAL } from '@/content/page'
 import { CREATOR_HANDLE, CREATOR_NAME } from '@/content/site'
 import { theme } from '@/styles/theme'
+import { formatCompactNumber } from '@/utils'
+
+const goalLabel = `${formatCompactNumber(SUBSCRIBER_GOAL)} subscribers`
+const goalProgress = Math.min(channelStats.subscribers / SUBSCRIBER_GOAL, 1)
 
 const Hero = memo(
   (): React.JSX.Element => (
@@ -89,20 +93,20 @@ const Hero = memo(
             <div className="mt-8">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wide text-paper-300">
                 <span>Next goal</span>
-                <span>50K subscribers</span>
+                <span>{goalLabel}</span>
               </div>
               <div
-                aria-label="Progress to 50K subscribers"
-                aria-valuemax={50}
+                aria-label={`Progress to ${goalLabel}`}
+                aria-valuemax={SUBSCRIBER_GOAL}
                 aria-valuemin={0}
-                aria-valuenow={35}
+                aria-valuenow={channelStats.subscribers}
                 className={`mt-2 ${theme.hero.xpTrack}`}
                 role="progressbar"
               >
                 <motion.div
                   className={theme.hero.xpFill}
                   initial={{ scaleX: 0 }}
-                  style={{ width: '70%', transformOrigin: 'left' }}
+                  style={{ width: `${String(goalProgress * 100)}%`, transformOrigin: 'left' }}
                   transition={{ type: 'spring', stiffness: 120, damping: 12, delay: 0.5 }}
                   viewport={{ once: true }}
                   whileInView={{ scaleX: 1 }}

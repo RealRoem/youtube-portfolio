@@ -3,6 +3,7 @@ import { PRIMARY_CTA_LABEL } from '@/content/labels'
 import { DISCORD_URL, YOUTUBE_URL } from '@/content/site'
 import type {
   AboutPoint,
+  ChannelStats,
   ContactLink,
   FeaturedVideo,
   HeroMetric,
@@ -10,6 +11,19 @@ import type {
   SponsorshipValue,
   StatItem,
 } from '@/types'
+import { formatCompactNumber } from '@/utils'
+
+// Single source of truth for every number on the page, in meta data and in llms.txt.
+export const channelStats: ChannelStats = {
+  subscribers: 39_200,
+  views: 13_200_000,
+  discordMembers: 10_247,
+  videos: 85,
+}
+
+export const SUBSCRIBER_GOAL = 50_000
+
+const compact = (value: number): string => `${formatCompactNumber(value)}+`
 
 export const navigationItems: readonly NavigationItem[] = [
   { label: 'About', href: `#${SECTION_IDS.about}` },
@@ -25,9 +39,9 @@ export const primaryCta: NavigationItem = {
 }
 
 export const heroMetrics: readonly HeroMetric[] = [
-  { label: 'Subscribers', value: '39K+' },
-  { label: 'Views', value: '13.3M+' },
-  { label: 'Discord', value: '10K+' },
+  { label: 'Subscribers', value: compact(channelStats.subscribers) },
+  { label: 'Views', value: compact(channelStats.views) },
+  { label: 'Discord', value: compact(channelStats.discordMembers) },
 ]
 
 export const aboutPoints: readonly AboutPoint[] = [
@@ -53,24 +67,24 @@ export const aboutPoints: readonly AboutPoint[] = [
 export const stats: readonly StatItem[] = [
   {
     label: 'YouTube subscribers',
-    value: 39200,
+    value: channelStats.subscribers,
     suffix: '+',
   },
   {
     label: 'Lifetime views',
-    value: 13200000,
+    value: channelStats.views,
     suffix: '+',
   },
   {
     label: 'Discord members',
-    value: 10247,
+    value: channelStats.discordMembers,
     suffix: '+',
     description: 'A direct place where I can talk with the most active viewers.',
     highlight: true,
   },
   {
     label: 'Published videos',
-    value: 85,
+    value: channelStats.videos,
     suffix: '+',
   },
 ]

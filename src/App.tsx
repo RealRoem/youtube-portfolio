@@ -1,21 +1,20 @@
 import { MotionConfig } from 'framer-motion'
-import { lazy, Suspense } from 'react'
 
 import { Ticker } from '@/components/Ticker'
 import { TICKER_ITEMS } from '@/content/labels'
 import { ErrorBoundary } from '@/layout/ErrorBoundary'
-import { LoadingFallback } from '@/layout/LoadingFallback'
 import { Navbar } from '@/layout/Navbar'
+import About from '@/sections/About'
+import Contact from '@/sections/Contact'
 import Hero from '@/sections/Hero'
+import Sponsorship from '@/sections/Sponsorship'
+import Stats from '@/sections/Stats'
+import Videos from '@/sections/Videos'
 import { theme } from '@/styles/theme'
 
-// Hero is above the fold and loads eagerly; everything below it is split out.
-const About = lazy(() => import('@/sections/About'))
-const Stats = lazy(() => import('@/sections/Stats'))
-const Videos = lazy(() => import('@/sections/Videos'))
-const Sponsorship = lazy(() => import('@/sections/Sponsorship'))
-const Contact = lazy(() => import('@/sections/Contact'))
-
+// All sections render eagerly so the build-time prerender (scripts/prerender.mjs) can put the
+// whole page into index.html for search engines and AI crawlers. Each section is ~1 kB gzipped,
+// so splitting them out cost more requests than it saved.
 export const App = (): React.JSX.Element => (
   <MotionConfig reducedMotion="user">
     <ErrorBoundary>
@@ -23,14 +22,12 @@ export const App = (): React.JSX.Element => (
         <Navbar />
         <main>
           <Hero />
-          <Suspense fallback={<LoadingFallback />}>
-            <About />
-            <Stats />
-            <Ticker items={TICKER_ITEMS} />
-            <Videos />
-            <Sponsorship />
-            <Contact />
-          </Suspense>
+          <About />
+          <Stats />
+          <Ticker items={TICKER_ITEMS} />
+          <Videos />
+          <Sponsorship />
+          <Contact />
         </main>
       </div>
     </ErrorBoundary>
