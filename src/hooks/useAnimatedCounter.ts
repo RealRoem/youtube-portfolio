@@ -16,7 +16,9 @@ export const useAnimatedCounter = ({
   target,
   durationMs = COUNTER_DURATION_MS,
 }: UseAnimatedCounterOptions): UseAnimatedCounterResult => {
-  const [value, setValue] = useState(0)
+  // Start at the real value so prerendered HTML (read by search engines and AI crawlers)
+  // shows the actual number. The count-up restarts from 0 when the card scrolls into view.
+  const [value, setValue] = useState(target)
   const ref = useRef<HTMLSpanElement>(null)
   const hasAnimatedRef = useRef(false)
 

@@ -20,6 +20,13 @@ Tailwind CSS, Vite, and framer-motion.
 - `src/components/` — reusable building blocks.
 - `deploy/` — Dockerfile, Nginx config and the server's docker-compose reference.
 
+## Search and AI discoverability
+
+`npm run build` prerenders the page to static HTML (`scripts/prerender.mjs`) and generates
+JSON-LD structured data and `/llms.txt` from `src/content` (see `src/seo.ts`).
+`public/robots.txt` allows search and AI crawlers, and `public/sitemap.xml` lists the pages.
+Update numbers in `channelStats` (`src/content/page.ts`) and everything else follows.
+
 ## Deployment
 
 Production deployment notes live in [docs/deployment.md](docs/deployment.md).

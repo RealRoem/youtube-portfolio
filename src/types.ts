@@ -4,6 +4,13 @@ import type { ButtonVariant } from '@/styles/theme'
 
 // Page content
 
+export interface ChannelStats {
+  readonly subscribers: number
+  readonly views: number
+  readonly discordMembers: number
+  readonly videos: number
+}
+
 export interface NavigationItem {
   readonly label: string
   readonly href: string

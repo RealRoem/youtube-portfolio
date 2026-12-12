@@ -23,12 +23,12 @@ describe('useAnimatedCounter', (): void => {
   })
 
   describe('when no element is attached yet', (): void => {
-    it('should keep the initial value', (): void => {
+    it('should expose the real value before animating', (): void => {
       const { result } = renderHook(() =>
         useAnimatedCounter({ target: targetValue, durationMs: 1 })
       )
 
-      expect(result.current.value).toBe(0)
+      expect(result.current.value).toBe(targetValue)
     })
   })
 })
